@@ -205,20 +205,11 @@ export function renderSimpleUI(state: DashboardState): string {
       lines.push(`${t('agent')}: ${fg(COLORS.cyan)}${runConfig.agent}${RESET}  ${t('model')}: ${fg(COLORS.cyan)}${modelDisplay}${RESET}  ${t('iterations')}: ${runConfig.minIterations}-${maxIter}`);
       lines.push('');
 
-      // Output section - maximize available space
+      // Output section - maximize available space, show ALL output
       lines.push(`${fg(COLORS.cyan)}${BOLD}${t('output')}${RESET}`);
-      const outputDisplayCount = Math.max(5, contentHeight - 4); // More space for output
-      const displayWidth = Math.max(60, width - 2); // Use more width
+      const outputDisplayCount = Math.max(10, contentHeight - 4);
       for (const line of outputLines.slice(-outputDisplayCount)) {
-        // Don't truncate tool output lines (| Write, etc.)
-        const stripped = line.replace(/\x1b\[[0-9;]*m/g, '');
-        if (stripped.match(/^[|⏺]\s/)) {
-          // Tool output - show full line
-          lines.push(line.length > displayWidth ? line.substring(0, displayWidth) : line);
-        } else {
-          // Regular output - may truncate
-          lines.push(truncate(line, displayWidth));
-        }
+        lines.push(line); // Show full line without truncation
       }
       break;
 

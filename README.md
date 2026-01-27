@@ -13,6 +13,82 @@
   <em>Based on the <a href="https://ghuntley.com/ralph/">Ralph Wiggum technique</a> by Geoffrey Huntley</em>
 </p>
 
+---
+
+## 🇰🇷 최근 업데이트 요약
+
+**Ralph Dashboard** - 새로운 대화형 TUI 대시보드가 추가되었습니다:
+
+- **실시간 에이전트 출력 표시**: `script` 명령어를 사용하여 PTY 출력 캡처
+- **5개 탭 구성**: 실행(Run), 상태(Status), 작업(Tasks), 로그(Logs), 설정(Settings)
+- **다국어 지원**: 한국어/영어 자동 감지
+- **키보드 단축키**: 숫자키(1-5)로 탭 전환, S/X로 시작/중지
+- **파일 선택 메뉴**: SPEC.md, PLAN.md 등 스펙 파일 자동 감지
+- **로그 파일 기록**: `.ralph/logs/`에 세션별 로그 저장
+
+```bash
+# 대시보드 실행
+ralph-dashboard
+
+# 스펙 파일로 실행
+ralph-dashboard -s SPEC.md
+
+# 프롬프트로 직접 실행
+ralph-dashboard -p "버그 수정하기" -a opencode
+```
+
+---
+
+## 🆕 New: Ralph Dashboard (TUI)
+
+<p align="center">
+  <img src="dashboard-screenshot.png" alt="Ralph Dashboard - Interactive TUI for Ralph Wiggum Loop" width="800" />
+</p>
+
+A fully interactive terminal dashboard for monitoring and controlling Ralph Wiggum loops.
+
+### Features
+
+- **Real-time Agent Output**: Captures full TTY output using `script` command for PTY emulation
+- **5-Tab Interface**: Run, Status, Tasks, Logs, Settings - navigate with number keys (1-5)
+- **i18n Support**: Auto-detects Korean/English based on system locale
+- **Keyboard-Driven**: No mouse needed - Tab/Shift+Tab, S to start, X to stop, Q to quit
+- **Spec File Detection**: Auto-finds SPEC.md, PLAN.md, TASK.md, TODO.md, PROMPT.md
+- **Session Logging**: All output saved to `.ralph/logs/ralph-{timestamp}.log`
+- **Tool Tracking**: Real-time tool usage stats (Read, Write, Bash, Todo, etc.)
+- **File Monitoring**: Tracks modified files during loop execution
+
+### Usage
+
+```bash
+# Interactive mode with startup menu
+ralph-dashboard
+
+# Load from spec file
+ralph-dashboard -s SPEC.md
+
+# Direct prompt
+ralph-dashboard -p "Fix the authentication bug" -a claude-code
+
+# Auto-start loop
+ralph-dashboard -s SPEC.md --auto-start
+```
+
+### Keyboard Shortcuts
+
+| Key | Action |
+|-----|--------|
+| `1-5` | Switch tabs |
+| `Tab` / `Shift+Tab` | Next / Previous tab |
+| `S` or `Enter` | Start loop |
+| `X` | Stop loop |
+| `N` | New prompt menu |
+| `R` | Reload spec file |
+| `Q` | Quit |
+| `←` `→` | Navigate tabs |
+
+---
+
 <p align="center">
   <a href="https://github.com/Th0rgal/ralph-wiggum/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
   <a href="https://github.com/Th0rgal/ralph-wiggum"><img src="https://img.shields.io/badge/built%20with-Bun%20%2B%20TypeScript-f472b6.svg" alt="Built with Bun + TypeScript"></a>
