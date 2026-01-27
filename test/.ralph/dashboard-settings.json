@@ -1,0 +1,6 @@
+{
+  "defaultAgent": "opencode",
+  "defaultModel": "anthropic/claude-sonnet-4-5",
+  "defaultMinIterations": 1,
+  "defaultMaxIterations": 20
+}

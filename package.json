@@ -1,20 +1,30 @@
 {
   "name": "@th0rgal/ralph-wiggum",
-  "version": "1.1.0",
-  "description": "Ralph Wiggum technique for iterative AI development loops with multi-agent support",
+  "version": "1.1.0-tui",
+  "description": "Ralph Wiggum TUI - Terminal User Interface for iterative AI development loops",
   "main": "bin/ralph.js",
   "bin": {
-    "ralph": "bin/ralph.js"
+    "ralph": "bin/ralph.js",
+    "ralph-tui": "bin/ralph-tui.js",
+    "ralph-dashboard": "bin/ralph-dashboard.js"
   },
   "scripts": {
     "start": "bun ralph.ts",
-    "build": "bun build ralph.ts --outfile bin/ralph --compile",
+    "start:tui": "bun ralph-tui.ts",
+    "start:dashboard": "bun ralph-dashboard.ts",
+    "build": "mkdir -p bin && bun build ralph.ts --outfile bin/ralph.js --target bun && bun build ralph-tui.ts --outdir bin --target bun --entry-naming '[name].js' && bun build ralph-dashboard.ts --outdir bin --target bun --entry-naming '[name].js'",
+    "build:compile": "bun build ralph.ts --outfile bin/ralph --compile && bun build ralph-tui.ts --outfile bin/ralph-tui --compile && bun build ralph-dashboard.ts --outfile bin/ralph-dashboard --compile",
     "test": "bun test ./tests/ralph.test.ts",
     "install-local": "bun link"
   },
   "files": [
     "bin/ralph.js",
+    "bin/ralph-tui.js",
+    "bin/ralph-dashboard.js",
     "ralph.ts",
+    "ralph-tui.ts",
+    "ralph-dashboard.ts",
+    "src/",
     "README.md",
     "LICENSE",
     "install.sh",
@@ -54,5 +64,8 @@
   "homepage": "https://github.com/Th0rgal/ralph-wiggum#readme",
   "devDependencies": {
     "@types/bun": "^1.3.5"
+  },
+  "dependencies": {
+    "@opentui/core": "^0.1.75"
   }
 }
